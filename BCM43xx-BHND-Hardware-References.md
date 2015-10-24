@@ -43,4 +43,4 @@ Additionally, Linux also includes a non-Broadcom open-source driver, covering a 
 * [bcma (AMBA)](http://xref.plausible.coop/source/xref/linux-master/drivers/bcma/) bus driver. This duplicates a fair bit of the ssb driver's code.
 * [b43](http://xref.plausible.coop/source/xref/linux-master/drivers/net/wireless/b43/) reverse-engineered bcm43xx wifi driver.
 
-[On-Chip Communication Architectures: System on Chip Interconnect](http://www.amazon.com/On-Chip-Communication-Architectures-Interconnect-Systems/dp/012373892X) provides some basic background on SoC interconnects in general, and AMBA, Sonics, and OCP specifically.
+For more general background information on SoC interconnects (and specifically, AMBA, Sonics, and OCP), [On-Chip Communication Architectures: System on Chip Interconnect](http://www.amazon.com/On-Chip-Communication-Architectures-Interconnect-Systems/dp/012373892X) is a decent (if light) source.
