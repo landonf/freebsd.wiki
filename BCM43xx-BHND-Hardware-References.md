@@ -32,16 +32,16 @@ The final core descriptor is followed by an EOF marker of `0x0000000F`.
 Each core descriptor record provides:
 
 * Hardware Identifiers:
-** Designer (as a JEP106 Manufacturer Code)
-** Part number
-** Hardware revision
+    * Designer (as a JEP106 Manufacturer Code)
+    * Part number
+    * Hardware revision
 * AXI master port IDs (unique across the bus) and port VID (unique per master). These are concatenated by the interconnect to form a unique master port ID.
 * Slave port descriptors, which define:
-** The port type, which is one of:
-*** Device (CSR register block)
-*** Bridge (e.g. [AXI2APB](http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.dto0014a/BEIJGAAH.html))
-*** Wrapper (per-core DMP wrapper register block).
-** The memory regions mapped to this slave port by the interconnect.
+    * The port type, which is one of:
+        * Device (CSR register block)
+        * Bridge (e.g. [AXI2APB](http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.dto0014a/BEIJGAAH.html))
+        * Wrapper (per-core DMP wrapper register block).
+    * The memory regions mapped to this slave port by the interconnect.
 
 ####Example EROM Core Descriptors
 Example set of core descriptors from a BCM4331 chipset's EROM:
