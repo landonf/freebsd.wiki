@@ -29,7 +29,7 @@ The BCM440X appears to share common IP with Broadcom's Sonics-based BCM43xx hard
 
 The Linux b43 project published [reverse-engineered documentation](http://bcm-v4.sipsolutions.net/) covering Sonics-based BCM43xx hardware.
 
-Broadcom has released drivers for various subsets of their BCM43xx hardware, often under different licenses, and with more or less documentation, register contents, etc. It can be helpful to review the different source drops for register constants and descriptive comments when investigating poor or undocumented components:
+Broadcom has released drivers for various subsets of their BCM43xx hardware, often under different licenses, and with more or less documentation, register offsets/descriptions, etc. It can be helpful to review the different source drops for register constants and descriptive comments when investigating poor or undocumented components:
 
 * Android [bcmhd](https://android.googlesource.com/kernel/common.git/+/bcmdhd-3.10/drivers/net/wireless/bcmdhd/)
 * Linux [brcm80211 driver release](http://xref.plausible.coop/source/xref/linux-master/drivers/net/wireless/brcm80211/)
