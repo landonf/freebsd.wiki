@@ -33,6 +33,7 @@ Broadcom has released drivers for various subsets of their BCM43xx hardware, oft
 
 * Android [bcmhd](https://android.googlesource.com/kernel/common.git/+/bcmdhd-3.10/drivers/net/wireless/bcmdhd/)
 * Linux [brcm80211 driver release](http://xref.plausible.coop/source/xref/linux-master/drivers/net/wireless/brcm80211/)
+* Linux-staging [brcm80211 driver release](https://git.kernel.org/cgit/linux/kernel/git/gregkh/staging.git/tree/drivers/staging/brcm80211?h=v2.6.37). This source release by Broadcom contains additional defines/constants, and more of the code is ISC-licensed.
 * Broadcom's [WICED SDK](https://community.broadcom.com/community/wiced-wifi) includes support for some BCM43xx SoCs.
 
 Additionally, the NetXtreme II BCM57xx 10Gb NIC appears to use (at least) the same/similar PCI IP core as Broadcom's BCM43xx chipsets; it may be worth reviewing the QLogic-contributed FreeBSD [bxe](http://xref.plausible.coop/source/xref/freebsd-11-current/sys/dev/bxe/) driver for details undocumented elsewhere.
