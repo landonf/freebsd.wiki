@@ -112,3 +112,5 @@ Additionally, Linux also includes a non-Broadcom open-source driver, covering a 
 * [b43](http://xref.plausible.coop/source/xref/linux-master/drivers/net/wireless/b43/) reverse-engineered bcm43xx wifi driver.
 
 For more general background information on SoC interconnects (and specifically, AMBA, Sonics, and OCP), [On-Chip Communication Architectures: System on Chip Interconnect](http://www.amazon.com/On-Chip-Communication-Architectures-Interconnect-Systems/dp/012373892X) is a decent (if light) source.
+
+While not directly applicable, Broadcom's Tigon3 ethernet controllers seem to share some architectural similarties. [ThunderGate](https://github.com/sstjohn/thundergate) provides a set of tools for manipulation of these cotnrollers, including a toolchain for the embedded MIPS core, and example customized firmware.
