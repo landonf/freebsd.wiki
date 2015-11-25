@@ -32,6 +32,7 @@ I'll be testing primarily with the hardware I have on hand:
 bcma(4) hardware:
 
 * BCM4331
+* BCM4360
 
 siba(4) hardware (to test for regressions):
 
