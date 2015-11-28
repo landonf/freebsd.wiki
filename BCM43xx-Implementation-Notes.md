@@ -43,7 +43,7 @@ There is a partially complete MIPS Sentry5 port in the FreeBSD repository that r
 
 ## Bus Diagrams
 
-### PCI-BCMA
+### PCI-BCMA SoftMAC
                              PCI-BCMA SoftMAC
                                   bwn(4)
 
@@ -63,6 +63,7 @@ There is a partially complete MIPS Sentry5 port in the FreeBSD repository that r
                  '---------'
 
 
+### PCI-BCMA FullMAC
 
                             PCI-BCMA FullMAC
                                  bwf(4)
@@ -81,9 +82,6 @@ There is a partially complete MIPS Sentry5 port in the FreeBSD repository that r
 
 ### SoC-BCMA
 
-One possible approach -- however, I'm not certain sure that it makes sense for
-bwn/bwf to subsume cores on the bcma bus.
-
                  SoC-BCMA SoftMAC Example
                           bwn(4)
 
@@ -100,22 +98,3 @@ bwn/bwf to subsume cores on the bcma bus.
          .-------.    .---------.
         ( bwn_mac )->(  bwn_phy  )
          '-------'    '---------'
-
-
-                     PCI-BCMA FullMAC
-                          bwf(4)
-
-     .-----------.  .------.
-     | simplebus |->| bcma |
-     '-----------'  '------'
-                       |
-           .--------.----------.
-           v        v          v
-        .-----.-------------.-----.
-        | bmf | bhnd_chipc  | ... |
-        '-----'-------------'-----'
-           |-----------------.
-           v                 v
-        .--------------.   .------------.
-       (  bhnd_arm_cr4  ) (  bhnd_socmem )
-        '--------------'   '------------'
