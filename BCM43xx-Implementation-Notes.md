@@ -40,3 +40,82 @@ siba(4) hardware (to test for regressions):
 * BCM4312
 
 There is a partially complete MIPS Sentry5 port in the FreeBSD repository that relies on siba(4), but it was never finished, and as far as I know, is non-functional. My plan was to leave this untouched for now, but re-introducing support for Sentry5 (and adding support for later Broadcom MIPS/ARM SoCs) should be as easy as attaching an instance of bcma(4) or siba(4) to the device's nexus/simplebus.
+
+## Bus Diagrams
+
+### PCI-BCMA
+                             PCI-BCMA SoftMAC
+                                  bwn(4)
+
+    .---------.  .-------.  .------.
+    | bwn_pci |->| bcmab |->| bcma |
+    '---------'  '-------'  '------'
+         |                      |
+      net80211        .---------'--.---------.
+         |            v            v         v
+         |       .---------..------------..-----.
+         '------>| bwn_mac || bhnd_chipc || ... |
+                 '---------''------------''-----'
+                      |
+                      v
+                 .---------.
+                 | bwn_phy |
+                 '---------'
+
+
+
+                            PCI-BCMA FullMAC
+                                 bwf(4)
+   
+    .---------.  .-------.   .------.
+    | bwf_pci |->| bcmab |-->| bcma |
+    '---------'  '-------'   '------'
+         |                       |
+      net80211      .------------'-.--------------.---------.
+         |          v              v              v         v
+         |  .--------------..-------------..------------..-----.
+         |->| bhnd_arm_cr4 || bhnd_socmem || bhnd_chipc || ... |
+         |  '--------------''-------------''------------''-----'
+         |                         ^
+         '-------------------------'
+
+### SoC-BCMA
+
+One possible approach -- however, I'm not certain sure that it makes sense for
+bwn/bwf to subsume cores on the bcma bus.
+
+                 SoC-BCMA SoftMAC Example
+                          bwn(4)
+
+     .-----------.  .------.
+     | simplebus |->| bcma |
+     '-----------'  '------'
+             .---------|-.-------.
+             v           v      v
+          .-----.------------.-----.
+          | bwn | bhnd_chipc | ... |
+          '-----'------------'-----'
+             |
+             v
+         .-------.    .---------.
+        ( bwn_mac )->(  bwn_phy  )
+         '-------'    '---------'
+
+
+                     PCI-BCMA FullMAC
+                          bwf(4)
+
+     .-----------.  .------.
+     | simplebus |->| bcma |
+     '-----------'  '------'
+                       |
+           .--------.----------.
+           v        v          v
+        .-----.-------------.-----.
+        | bmf | bhnd_chipc  | ... |
+        '-----'-------------'-----'
+           |-----------------.
+           v                 v
+        .--------------.   .------------.
+       (  bhnd_arm_cr4  ) (  bhnd_socmem )
+        '--------------'   '------------'
