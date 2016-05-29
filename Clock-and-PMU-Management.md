@@ -1,3 +1,7 @@
+# **[Moved to FreeBSD Wiki](https://wiki.freebsd.org/dev/bhnd%284%29/pmu)**
+
+**Previous content:**
+
 **Clock handling with CAP_PMU Hardware**
 
       .----------.  .----------.  .-------------.
