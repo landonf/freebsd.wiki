@@ -1,3 +1,7 @@
+# **[Moved to FreeBSD Wiki](https://wiki.freebsd.org/dev/bhnd%284%29)**
+
+**Previous content:**
+
 #Introduction
 
 The Broadcom HND (Home Networking Division) device family consists of SoCs and host-connected chipsets based on a common set of Broadcom IP cores connected via a standard SoC interconnect/bus. When used as a host-connected PCI(e) device, the HND chipset's PCI core is configured to operate as a PCI device, bridging PCI MMIO to the SoC's internal address space.
